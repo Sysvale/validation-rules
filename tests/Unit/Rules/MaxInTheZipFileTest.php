@@ -3,6 +3,7 @@
 namespace Sysvale\ValidationRules\Tests\Unit\Rules;
 
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ZipArchive;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
@@ -12,9 +13,7 @@ use Sysvale\ValidationRules\Support\ZipWithXMLHandler;
 
 class MaxInTheZipFileTest extends TestCase
 {
-	/**
-	 * @dataProvider comparableValuesProvider
-	 */
+	#[DataProvider('comparableValuesProvider')]
 	public function testCompareZipFilesCountAndMaxQuantity($zip_files_count, $max_quantity, $passes)
 	{
 		$zip_mock = Mockery::mock(ZipArchive::class);
@@ -40,7 +39,7 @@ class MaxInTheZipFileTest extends TestCase
 		$this->assertSame($passes, $rule->passes('dummy_attribute', $file_instance));
 	}
 
-	public function comparableValuesProvider()
+	public static function comparableValuesProvider()
 	{
 		return [
 			'it do not passes when zip files count is bigger' => [

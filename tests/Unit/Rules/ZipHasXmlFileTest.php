@@ -3,6 +3,7 @@
 namespace Sysvale\ValidationRules\Tests\Unit\Rules;
 
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ZipArchive;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
@@ -13,9 +14,7 @@ use Sysvale\ValidationRules\Support\ZipWithXMLHandler;
 class ZipHasXmlFileTest extends TestCase
 {
 
-	/**
-	 * @dataProvider filenameProvider
-	 */
+	#[DataProvider('filenameProvider')]
 	public function testPassesCorrectly($file_name, $expected)
 	{
 		$zip_archive_mock = Mockery::mock(ZipArchive::class);
@@ -43,7 +42,7 @@ class ZipHasXmlFileTest extends TestCase
 		$this->assertSame($expected, $rule->passes('foo', $file_instance));
 	}
 
-	public function filenameProvider()
+	public static function filenameProvider()
 	{
 		return [
 			'Should passes when file has .xml' => [
