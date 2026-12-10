@@ -3,6 +3,7 @@
 namespace Sysvale\ValidationRules\Tests\Unit\Rules;
 
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ZipArchive;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
@@ -12,9 +13,7 @@ use Sysvale\ValidationRules\Support\ZipWithXMLHandler;
 
 class NotEmptyZipTest extends TestCase
 {
-	/**
-	 * @dataProvider comparableValuesProvider
-	 */
+	#[DataProvider('comparableValuesProvider')]
 	public function testNotEmpty($zip_files_count, $passes)
 	{
 		$zip_mock = Mockery::mock(ZipArchive::class);
@@ -40,7 +39,7 @@ class NotEmptyZipTest extends TestCase
 		$this->assertSame($passes, $rule->passes('dummy_attribute', $file_instance));
 	}
 
-	public function comparableValuesProvider()
+	public static function comparableValuesProvider()
 	{
 		return [
 			'Should passes when zip files count isnt 0' => [
